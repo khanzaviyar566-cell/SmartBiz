@@ -59,6 +59,10 @@ SmartBiz is a Flutter-based online shopping application designed to provide user
 
 Mobile Application – Business and Online Shopping
 
-## Developer
+## Development Team
 
-SmartBiz – Flutter Application Project
+This project was developed by:
+
+1. **Alisha Gul**
+2. **Kanwal Muskan**
+3. **Shazia Kanwal**
