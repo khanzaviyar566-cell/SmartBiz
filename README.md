@@ -1,63 +1,186 @@
-# SmartBiz – Business and Online Shopping App
+# SmartBiz — Business and Online Shopping App
 
-SmartBiz is a Flutter-based online shopping application designed to provide users with a simple and convenient shopping experience. Users can browse products, manage their wishlist and cart, place orders, and track their orders. The application also includes admin functionality for managing customer orders.
+**SmartBiz** is a Flutter-based mobile application designed to provide users with a convenient online shopping experience. It allows customers to browse products, explore different categories, add products to their cart, save favorite items, and place orders. The application also includes user profile management and admin order management functionality.
 
-## Features and Their Working
+## Project Information
 
-### 1. User Login and Signup
+- **Project Name:** SmartBiz
+- **Platform:** Android
+- **Framework:** Flutter
+- **Programming Language:** Dart
+- **Authentication:** Firebase Authentication
+- **Development Environment:** Android Studio
+- **Version Control:** Git & GitHub
+- **Project Type:** Business and Online Shopping Application
+- **Degree Program:** BS Computer Science
+- **University:** University of Chakwal
+
+## Features
+
+### 1. User Authentication
+
 - New users can create an account using their name, email, and password.
-- Existing users can log in using their registered email and password.
-- Firebase Authentication is used to manage user accounts securely.
-- Forgot Password functionality allows users to reset their password.
+- Existing users can log in using their registered credentials.
+- Firebase Authentication is used to manage user accounts.
+- Forgot Password functionality allows users to reset their passwords.
+- Users can securely access their accounts.
 
-### 2. Product Browsing
-- Users can explore different products available in the application.
-- Products are organized into categories for easy browsing.
-- Users can search for products by name.
-- Product images, names, and prices are displayed on the home screen.
+### 2. Home Dashboard
 
-### 3. Product Details
-- Users can open a product to view its detailed information.
-- The product detail screen displays product information and pricing.
-- Users can add products to their cart or proceed to buy them.
+- Displays the SmartBiz home screen with a user-friendly interface.
+- Browse available shopping products.
+- Explore products through different categories.
+- Search for products by name.
+- View product images, names, and prices.
+- Access the shopping cart and other app sections.
 
-### 4. Shopping Cart
-- Users can add products to their shopping cart.
-- The cart displays selected products and their details.
-- Users can view the total number of cart items.
-- Users can review their selected products before placing an order.
+### 3. Product Browsing
 
-### 5. Wishlist
-- Users can save their favorite products to a wishlist.
-- Saved products can be viewed later.
-- This feature helps users keep track of products they are interested in.
+- Browse products from different shopping categories.
+- View products in an organized grid layout.
+- Explore product information and prices.
+- Search and filter products to find desired items easily.
 
-### 6. Order Management
-- Users can place orders for their selected products.
-- Checkout collects customer information such as name, phone number, city, and address.
-- After submitting an order, users receive an order confirmation.
-- Users can view their previous orders in the My Orders section.
+### 4. Product Details
 
-### 7. User Profile
-- Users can view their account information.
-- They can manage their profile details.
-- The profile section provides access to account-related options.
+- Open individual products to view detailed information.
+- View product images, names, and prices.
+- Add products directly to the shopping cart.
+- Use the Buy Now option to proceed towards checkout.
 
-### 8. Admin Order Management
+### 5. Shopping Cart
+
+- Add selected products to the shopping cart.
+- View all added products in one place.
+- Check the cart item count.
+- Review selected products before placing an order.
+- Proceed to checkout to complete the order process.
+
+### 6. Wishlist
+
+- Save favorite products for later.
+- View all saved products in the wishlist.
+- Easily access products of interest.
+
+### 7. Checkout and Order Placement
+
+- Proceed to checkout from the shopping cart.
+- Enter customer information, including name, phone number, city, and delivery address.
+- Review order information before submission.
+- Submit the order through the checkout process.
+- View an order confirmation after successful submission.
+
+### 8. My Orders
+
+- View previously placed orders.
+- Check order details.
+- View available order status information.
+- Keep track of shopping activities.
+
+### 9. User Profile
+
+- View personal account information.
+- Manage profile details.
+- Update available account information.
+- Access account-related options.
+
+### 10. Admin Order Management
+
 - Admin can view customer orders.
-- Admin can manage orders and update their order status.
-- Customers can check the latest status of their orders.
+- View order details.
+- Manage customer orders.
+- Update order statuses.
+- Help manage the order processing workflow.
 
 ## Technologies Used
 
-- Flutter
-- Dart
-- Firebase Authentication
-- HTML, CSS and JavaScript are not used in this mobile app; the application interface is built with Flutter.
+| **Technology** | **Purpose** |
+|---|---|
+| Flutter | Mobile application development |
+| Dart | Programming language |
+| Firebase Authentication | User registration and login |
+| Android Studio | Development environment |
+| Git | Version control |
+| GitHub | Source code hosting and project collaboration |
 
-## Project Type
+## Installation and Setup
 
-Mobile Application – Business and Online Shopping
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio
+- Git
+- Firebase project
+- Android device or emulator
+
+### Steps
+
+1. Clone the repository:
+
+   `git clone https://github.com/khanzaviyar566-cell/SmartBiz.git`
+
+2. Open the project directory:
+
+   `cd SmartBiz`
+
+3. Install dependencies:
+
+   `flutter pub get`
+
+4. Configure Firebase for your own project using FlutterFire CLI.
+
+5. Add your own Android Firebase configuration file (`google-services.json`) to the appropriate location.
+
+6. Connect an Android device or start an emulator.
+
+7. Run the application:
+
+   `flutter run`
+
+### Build APK
+
+To generate a release APK:
+
+`flutter build apk --release`
+
+The APK will be generated at:
+
+`build/app/outputs/flutter-apk/app-release.apk`
+
+## Repository Structure
+
+```text
+SmartBiz/
+├── android/
+├── assets/
+│   └── images/
+├── ios/
+├── lib/
+│   ├── screens/
+│   │   ├── admin_orders_screen.dart
+│   │   ├── forgot_password_screen.dart
+│   │   ├── home_screen.dart
+│   │   ├── login_screen.dart
+│   │   ├── my_orders_screen.dart
+│   │   ├── product_detail_screen.dart
+│   │   ├── profile_screen.dart
+│   │   ├── signup_screen.dart
+│   │   ├── splash_screen.dart
+│   │   └── wishlist_screen.dart
+│   └── main.dart
+├── web/
+├── windows/
+├── pubspec.yaml
+├── pubspec.lock
+└── README.md
+```
+
+*Note: The repository structure above provides a simplified overview of the project.*
+
+## Project Purpose
+
+The purpose of SmartBiz is to provide a simple and accessible online shopping platform where customers can explore products, manage their shopping carts, save favorite items, and place orders conveniently. It also provides order management functionality to support the administration of customer orders.
 
 ## Development Team
 
@@ -66,3 +189,11 @@ This project was developed by:
 1. **Alisha Gul**
 2. **Kanwal Muskan**
 3. **Shazia Kanwal**
+
+**Degree Program:** BS Computer Science  
+**University:** University of Chakwal  
+**Semester:** 5th Semester
+
+---
+
+**Note:** SmartBiz was developed as an academic mobile application project using Flutter, Dart, and Firebase Authentication.
