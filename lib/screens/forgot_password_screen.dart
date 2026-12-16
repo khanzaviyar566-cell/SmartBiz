@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,10 +7,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 class ForgotPasswordScreen extends StatefulWidget {
   final String initialEmail;
 
-  const ForgotPasswordScreen({super.key, this.initialEmail = ''});
+  const ForgotPasswordScreen({
+    super.key,
+    this.initialEmail = '',
+  });
 
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  State<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
@@ -28,7 +33,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   void initState() {
     super.initState();
-    emailController = TextEditingController(text: widget.initialEmail);
+    emailController =
+        TextEditingController(text: widget.initialEmail);
   }
 
   @override
@@ -40,30 +46,43 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   void startCooldown() {
     timer?.cancel();
+
     setState(() => cooldown = cooldownSeconds);
 
-    timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) {
-        t.cancel();
-        return;
-      }
+    timer = Timer.periodic(
+      const Duration(seconds: 1),
+          (t) {
+        if (!mounted) {
+          t.cancel();
+          return;
+        }
 
-      setState(() => cooldown--);
+        setState(() => cooldown--);
 
-      if (cooldown <= 0) t.cancel();
-    });
+        if (cooldown <= 0) {
+          t.cancel();
+        }
+      },
+    );
   }
 
   String errorMessage(FirebaseAuthException e) {
     switch (e.code) {
       case 'invalid-email':
         return 'Please enter a valid email address.';
+
       case 'user-not-found':
-        return 'No account found with this email.';
+        return 'This email is not registered. Please enter a registered email address.';
+
       case 'network-request-failed':
         return 'Please check your internet connection.';
+
       case 'too-many-requests':
         return 'Too many attempts. Please try again later.';
+
+      case 'operation-not-allowed':
+        return 'Password reset is currently unavailable.';
+
       default:
         return 'Unable to send reset email. Please try again.';
     }
@@ -78,12 +97,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       if (!formKey.currentState!.validate()) return;
     }
 
-    final email = isResend ? sentEmail : emailController.text.trim();
+    final email =
+    isResend ? sentEmail : emailController.text.trim();
 
     setState(() => isLoading = true);
 
     try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      await FirebaseAuth.instance.sendPasswordResetEmail(
+        email: email,
+      );
 
       if (!mounted) return;
 
@@ -94,27 +116,37 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
       startCooldown();
 
-      if (isResend) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Reset link sent again.')),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Password reset link has been sent to your email.',
+          ),
+          backgroundColor: Colors.green,
+        ),
+      );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMessage(e))),
+        SnackBar(
+          content: Text(errorMessage(e)),
+          backgroundColor: Colors.red,
+        ),
       );
     } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Something went wrong. Please try again.'),
+          content: Text(
+            'Something went wrong. Please try again.',
+          ),
         ),
       );
     } finally {
-      if (mounted) setState(() => isLoading = false);
+      if (mounted) {
+        setState(() => isLoading = false);
+      }
     }
   }
 
@@ -132,7 +164,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           padding: const EdgeInsets.all(24),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
-            child: emailSent ? buildSuccessView() : buildFormView(),
+            child: emailSent
+                ? buildSuccessView()
+                : buildFormView(),
           ),
         ),
       ),
@@ -145,18 +179,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       child: Column(
         key: const ValueKey('form'),
         children: [
-          const Icon(Icons.lock_reset, size: 85, color: purple),
+          const Icon(
+            Icons.lock_reset,
+            size: 85,
+            color: purple,
+          ),
           const SizedBox(height: 15),
           const Text(
             'Reset Your Password',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
             'Enter the email address linked to your account. '
                 'We will send you a link to reset your password.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black54, height: 1.5),
+            style: TextStyle(
+              color: Colors.black54,
+              height: 1.5,
+            ),
           ),
           const SizedBox(height: 28),
           TextFormField(
@@ -176,11 +220,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               final email = value?.trim() ?? '';
 
               if (email.isEmpty) {
-                return 'Please enter your email address';
+                return 'Please enter your email address.';
               }
 
-              if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-                return 'Please enter a valid email address';
+              if (!RegExp(
+                r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+              ).hasMatch(email)) {
+                return 'Please enter a valid email address.';
               }
 
               return null;
@@ -191,7 +237,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
-              onPressed: isLoading ? null : () => sendResetLink(),
+              onPressed:
+              isLoading ? null : () => sendResetLink(),
               style: ElevatedButton.styleFrom(
                 backgroundColor: purple,
                 foregroundColor: Colors.white,
@@ -213,7 +260,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: 12),
           TextButton(
-            onPressed: isLoading ? null : () => Navigator.pop(context),
+            onPressed: isLoading
+                ? null
+                : () => Navigator.pop(context),
             child: const Text('Back to Login'),
           ),
         ],
@@ -225,16 +274,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Column(
       key: const ValueKey('success'),
       children: [
-        const Icon(Icons.mark_email_read_outlined, size: 85, color: purple),
+        const Icon(
+          Icons.mark_email_read_outlined,
+          size: 85,
+          color: purple,
+        ),
         const SizedBox(height: 15),
         const Text(
           'Check Your Email',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 10),
         Text(
-          'If an account exists for\n$sentEmail\n'
-              'a password reset link has been sent.',
+          'Password reset link has been sent to your email:\n\n'
+              '$sentEmail',
           textAlign: TextAlign.center,
           style: const TextStyle(height: 1.5),
         ),
@@ -271,14 +327,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             style: OutlinedButton.styleFrom(
               foregroundColor: purple,
               side: BorderSide(
-                color: (cooldown > 0 || isLoading) ? Colors.grey : purple,
+                color: (cooldown > 0 || isLoading)
+                    ? Colors.grey
+                    : purple,
               ),
             ),
             child: isLoading
                 ? const SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+              ),
             )
                 : Text(
               cooldown > 0
@@ -289,7 +349,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         const SizedBox(height: 8),
         TextButton(
-          onPressed: () => setState(() => emailSent = false),
+          onPressed: isLoading
+              ? null
+              : () {
+            timer?.cancel();
+            setState(() {
+              emailSent = false;
+              cooldown = 0;
+              sentEmail = '';
+            });
+          },
           child: const Text('Use a different email'),
         ),
       ],
